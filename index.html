@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRI GAYATRI EDUCATIONAL INSTITUTIONS – Distance Education</title>
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --panel:#111827; /* gray-900 */
+      --muted:#1f2937; /* gray-800 */
+      --accent:#22d3ee; /* cyan-400 */
+      --accent-2:#38bdf8; /* sky-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --sub:#9ca3af; /* gray-400 */
+      --green:#10b981; --red:#ef4444; --amber:#f59e0b; --blue:#3b82f6;
+      --card:#0b1220;
+      --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:linear-gradient(180deg,#0b1020, #0f172a 60%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:inherit}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    .sidebar{background:linear-gradient(180deg,#0b1220,#0f172a);border-right:1px solid #1e293b;padding:18px;position:sticky;top:0;height:100vh;overflow:auto}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#0b1220;font-weight:800;box-shadow:var(--shadow)}
+    .brand h1{font-size:15px;margin:0;line-height:1.2;letter-spacing:.3px}
+    .brand h1 b{display:block;font-size:17px}
+    .search{position:relative;margin:14px 0 20px}
+    .search input{width:100%;padding:12px 12px 12px 38px;border-radius:12px;background:#0b1220;border:1px solid #1f2a44;color:var(--text)}
+    .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.6}
+    .nav{display:grid;gap:6px}
+    .nav button{width:100%;text-align:left;padding:12px 12px;border-radius:12px;background:transparent;border:1px solid transparent;color:var(--text);cursor:pointer}
+    .nav button:hover{background:#0d1530}
+    .nav button.active{background:linear-gradient(180deg,#0e1a33,#0a1226);border-color:#1f2a44}
+    .section{display:none;padding:20px}
+    .section.active{display:block}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .btn{padding:10px 12px;border-radius:12px;border:1px solid #22304d;background:#0b1220;color:var(--text);cursor:pointer}
+    .btn.primary{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#07121e;border:0;font-weight:700}
+    .btn.ghost{background:transparent;border-color:#243145}
+    .btn.warn{background:#291a06;border-color:#3a2a0c;color:#ffdca8}
+    .btn.danger{background:#2a0d12;border-color:#3b0f16;color:#ffc6c6}
+    .grid{display:grid;gap:14px}
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    @media (max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.app{grid-template-columns:230px 1fr}}
+    @media (max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto}.cards{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,#0b1220,#0c1426);border:1px solid #1f2a44;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card .head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #1a2540}
+    .card .body{padding:14px}
+    .muted{color:var(--sub)}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid #22304d;background:#0b1220;font-size:12px}
+    .input, select, textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #22304d;background:#0b1220;color:var(--text)}
+    label{font-size:12px;color:var(--sub)}
+    .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:1100px){.row{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:720px){.row{grid-template-columns:1fr}}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #1b2540;text-align:left;font-size:14px}
+    th{position:sticky;top:0;background:#0b1220;z-index:1}
+    .table-wrap{max-height:360px;overflow:auto;border:1px solid #1b2540;border-radius:12px}
+    .status{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid}
+    .ok{color:#22c55e;border-color:#14532d;background:#052e1a}
+    .bad{color:#f87171;border-color:#7f1d1d;background:#2a0d0d}
+    .warn{color:#fbbf24;border-color:#78350f;background:#2a1506}
+    .tabs{display:flex;gap:6px;border-bottom:1px solid #1b2540;margin-bottom:14px}
+    .tabs button{padding:10px 12px;border:0;background:transparent;color:var(--text);border-bottom:2px solid transparent;cursor:pointer}
+    .tabs button.active{border-color:var(--accent)}
+    .right{float:right}
+    .hl{color:var(--accent)}
+    .footer{padding:20px;text-align:center;color:#64748b}
+    .note{font-size:12px;color:#9ca3af}
+    .hidden{display:none}
+    .print-area{background:#fff;color:#000;padding:24px;}
+    @media print{
+      body{background:#fff}
+      .sidebar,.toolbar,.nav,.tabs,.no-print{display:none!important}
+      .section{display:block}
+      .print-only{display:block}
+      .print-area{box-shadow:none}
+    }
+    canvas{width:100%;max-width:740px;height:340px;border:1px solid #1f2a44;border-radius:12px;background:#0b1220}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">SG</div>
+        <h1>
+          <b>SRI GAYATRI</b>
+          EDUCATIONAL INSTITUTIONS
+        </h1>
+      </div>
+      <div class="search">
+        <input id="globalSearch" placeholder="Quick search (students, finance, sms)" />
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+      <div class="nav">
+        <button class="active" data-section="dashboard">Dashboard</button>
+        <button data-section="students">Students</button>
+        <button data-section="academic">Academic</button>
+        <button data-section="finance">Finance</button>
+        <button data-section="communication">Communication</button>
+        <button data-section="settings">Settings/Backup</button>
+      </div>
+      
+    </aside>
+
+    <main>
+      <!-- DASHBOARD / ANALYSIS REPORT -->
+      <section id="dashboard" class="section active">
+        <div class="toolbar no-print">
+          <span class="pill">Analysis Report</span>
+          <button class="btn ghost" onclick="refreshAll()">Refresh</button>
+          <button class="btn" onclick="exportBackup()">Export Backup</button>
+          <label class="btn" style="cursor:pointer" for="importFile">Import Backup</label>
+          <input id="importFile" type="file" class="hidden" accept="application/json" onchange="importBackup(this)" />
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="head"><b>Total Students</b><span class="muted" id="statActiveStudents">0</span></div>
+            <div class="body"><div class="muted">Active admissions (removed excluded)</div></div>
+          </div>
+          <div class="card">
+            <div class="head"><b>Pending Finance</b><span class="muted" id="statPendingAmount">₹0</span></div>
+            <div class="body"><div class="muted">Sum of pending bills/expenses</div></div>
+          </div>
+          <div class="card">
+            <div class="head"><b>Month Income</b><span class="muted" id="statMonthIncome">₹0</span></div>
+            <div class="body"><div class="muted">Current month credited</div></div>
+          </div>
+          <div class="card">
+            <div class="head"><b>SMS Sent</b><span class="muted" id="statSmsCount">0</span></div>
+            <div class="body"><div class="muted">Total messages in log</div></div>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:14px">
+          <div class="card">
+            <div class="head"><b>Finance Overview</b><span class="muted">This Year</span></div>
+            <div class="body">
+              <canvas id="financeChart" width="740" height="340"></canvas>
+              <div class="note">Simple offline chart (no external libraries).</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="head"><b>Recent Activity</b><span class="muted">Latest 10</span></div>
+            <div class="body">
+              <div class="table-wrap"><table><thead><tr><th>Type</th><th>What</th><th>When</th><th>Amount/To</th></tr></thead>
+                <tbody id="recentActivity"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="students" class="section">
+        <div class="tabs no-print">
+          <button class="active" data-subtab="admission">Admission/Remove</button>
+          <button data-subtab="reports">Student Reports</button>
+          <button data-subtab="certificates">Certificates</button>
+        </div>
+
+        <!-- Admission -->
+        <div id="students-admission" class="subsection">
+          <div class="card">
+            <div class="head"><b>New Admission</b><span class="muted">Add student</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Name</label><input id="ad-name" class="input" placeholder="Full name"></div>
+                <div><label>Phone</label><input id="ad-phone" class="input" placeholder="10-digit"></div>
+                <div><label>Course</label><input id="ad-course" class="input" placeholder="Course" /></div>
+                <div><label>Admission Date</label><input id="ad-date" class="input" type="date" /></div>
+              </div>
+              <div class="toolbar" style="margin-top:10px">
+                <button class="btn primary" onclick="admitStudent()">Admit</button>
+                <button class="btn ghost" onclick="clearAdmissionForm()">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="head"><b>Student List</b>
+              <div>
+                <select id="filterStatus" onchange="renderStudents()"><option value="active">Active</option><option value="removed">Removed</option><option value="all">All</option></select>
+                <input id="studentSearch" class="input" placeholder="Search by name/phone/course" style="width:240px;display:inline-block;margin-left:8px" oninput="renderStudents()">
+              </div>
+            </div>
+            <div class="body">
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Course</th><th>Admission</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reports -->
+        <div id="students-reports" class="subsection hidden">
+          <div class="card">
+            <div class="head"><b>Student Reports</b><span class="muted">Filter & Export</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Course</label><input id="rep-course" class="input" placeholder="Any"/></div>
+                <div><label>Status</label><select id="rep-status"><option value="active">Active</option><option value="removed">Removed</option><option value="all" selected>All</option></select></div>
+                <div><label>Joined From</label><input id="rep-from" type="date" class="input"/></div>
+                <div><label>To</label><input id="rep-to" type="date" class="input"/></div>
+              </div>
+              <div class="toolbar">
+                <button class="btn" onclick="runStudentReport()">Run Report</button>
+                <button class="btn ghost" onclick="downloadCSV('studentsReport.csv', buildStudentReportCSV())">Download CSV</button>
+                <button class="btn" onclick="window.print()">Print</button>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Course</th><th>Admission</th><th>Status</th></tr></thead><tbody id="studentReportRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificates -->
+        <div id="students-certificates" class="subsection hidden">
+          <div class="card">
+            <div class="head"><b>Issue Certificate</b><span class="muted">Print-friendly</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Student ID</label><input id="cert-student" class="input" placeholder="Exact ID from list"/></div>
+                <div><label>Type</label><input id="cert-type" class="input" placeholder="e.g., Course Completion"/></div>
+                <div><label>Issue Date</label><input id="cert-date" type="date" class="input"/></div>
+                <div><label>Remarks</label><input id="cert-remarks" class="input" placeholder="Optional"/></div>
+              </div>
+              <div class="toolbar">
+                <button class="btn primary" onclick="addCertificate()">Save</button>
+                <button class="btn" onclick="printCertificate()">Print</button>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Student</th><th>Type</th><th>Date</th><th>Remarks</th></tr></thead><tbody id="certRows"></tbody></table></div>
+            </div>
+          </div>
+          <div class="print-only hidden" id="certPrint">
+            <div class="print-area">
+              <h2 style="margin:0 0 6px">SRI GAYATRI EDUCATIONAL INSTITUTIONS</h2>
+              <div>Certificate of <span id="pType"></span></div>
+              <hr/>
+              <p>This is to certify that <b id="pName"></b> (ID: <span id="pId"></span>) has successfully completed the course <b id="pCourse"></b> on <span id="pDate"></span>.</p>
+              <p id="pRemarks"></p>
+              <div style="margin-top:50px;display:flex;justify-content:space-between">
+                <div>Authorized Signatory</div><div>Seal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACADEMIC -->
+      <section id="academic" class="section">
+        <div class="tabs no-print">
+          <button class="active" data-subtab="groups">Group</button>
+          <button data-subtab="results">Results</button>
+        </div>
+        <div id="academic-groups" class="subsection">
+          <div class="card">
+            <div class="head"><b>Groups</b><span class="muted">Create & manage</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Group Name</label><input id="grp-name" class="input" placeholder="e.g., BSc 2025 Batch"/></div>
+                <div style="grid-column: span 3"><label>Description</label><input id="grp-desc" class="input" placeholder="Optional"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="addGroup()">Add Group</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Name</th><th>Description</th><th class="no-print">Actions</th></tr></thead><tbody id="groupRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+        <div id="academic-results" class="subsection hidden">
+          <div class="card">
+            <div class="head"><b>Results</b><span class="muted">Record & SMS</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Student ID</label><input id="res-student" class="input" placeholder="Exact ID"/></div>
+                <div><label>Group ID</label><input id="res-group" class="input" placeholder="Group ID"/></div>
+                <div><label>Exam</label><input id="res-exam" class="input" placeholder="Midterm / Final"/></div>
+                <div><label>Score</label><input id="res-score" class="input" placeholder="e.g., 88"/></div>
+              </div>
+              <div class="toolbar">
+                <button class="btn primary" onclick="addResult()">Save</button>
+                <button class="btn" onclick="sendResultSMS()">Send Result SMS</button>
+                <button class="btn ghost" onclick="downloadCSV('results.csv', buildResultsCSV())">Export CSV</button>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Student</th><th>Group</th><th>Exam</th><th>Score</th><th>Date</th></tr></thead><tbody id="resultRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINANCE -->
+      <section id="finance" class="section">
+        <div class="tabs no-print">
+          <button class="active" data-subtab="income">Income</button>
+          <button data-subtab="bills">Bills</button>
+          <button data-subtab="expenses">Expenses</button>
+          <button data-subtab="transfer">Finance Transfer</button>
+          <button data-subtab="reports">Pending & Deleted Reports</button>
+          <button data-subtab="analysis">Analysis Report</button>
+          <button data-subtab="fsettings">Finance Settings</button>
+        </div>
+
+        <!-- Income -->
+        <div id="finance-income" class="subsection">
+          <div class="card"><div class="head"><b>Add Income</b><span class="muted">Fees, grants, etc.</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Amount (₹)</label><input id="inc-amount" class="input" type="number"/></div>
+                <div><label>Category</label><input id="inc-cat" class="input" placeholder="e.g., Tuition"/></div>
+                <div><label>Date</label><input id="inc-date" class="input" type="date"/></div>
+                <div><label>Notes</label><input id="inc-notes" class="input" placeholder="Optional"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="addTransaction('income')">Add</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Amount</th><th>Category</th><th>Date</th><th>Notes</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody id="incomeRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bills -->
+        <div id="finance-bills" class="subsection hidden">
+          <div class="card"><div class="head"><b>Add Bill</b><span class="muted">Invoice to be paid</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Amount (₹)</label><input id="bill-amount" class="input" type="number"/></div>
+                <div><label>Vendor</label><input id="bill-cat" class="input" placeholder="e.g., Printer"/></div>
+                <div><label>Date</label><input id="bill-date" class="input" type="date"/></div>
+                <div><label>Notes</label><input id="bill-notes" class="input" placeholder="Optional"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="addTransaction('bill')">Add</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Amount</th><th>Vendor</th><th>Date</th><th>Notes</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody id="billRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expenses -->
+        <div id="finance-expenses" class="subsection hidden">
+          <div class="card"><div class="head"><b>Add Expense</b><span class="muted">Paid items</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Amount (₹)</label><input id="exp-amount" class="input" type="number"/></div>
+                <div><label>Category</label><input id="exp-cat" class="input" placeholder="e.g., Stationery"/></div>
+                <div><label>Date</label><input id="exp-date" class="input" type="date"/></div>
+                <div><label>Notes</label><input id="exp-notes" class="input" placeholder="Optional"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="addTransaction('expense')">Add</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Amount</th><th>Category</th><th>Date</th><th>Notes</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transfer -->
+        <div id="finance-transfer" class="subsection hidden">
+          <div class="card"><div class="head"><b>Finance Transfer</b><span class="muted">Between heads</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Amount (₹)</label><input id="tr-amount" class="input" type="number"/></div>
+                <div><label>From</label><input id="tr-from" class="input" placeholder="e.g., General"/></div>
+                <div><label>To</label><input id="tr-to" class="input" placeholder="e.g., Scholarship"/></div>
+                <div><label>Date</label><input id="tr-date" class="input" type="date"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="addTransaction('transfer')">Record Transfer</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Amount</th><th>From → To</th><th>Date</th><th>Notes</th><th>Status</th><th class="no-print">Actions</th></tr></thead><tbody id="transferRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending & Deleted Reports -->
+        <div id="finance-reports" class="subsection hidden">
+          <div class="card"><div class="head"><b>Pending & Deleted Reports</b><span class="muted">Filter</span></div>
+            <div class="body">
+              <div class="toolbar">
+                <select id="rep-kind"><option value="pending">Pending</option><option value="deleted">Deleted</option><option value="all">All</option></select>
+                <button class="btn" onclick="renderFinanceReports()">Apply</button>
+                <button class="btn ghost" onclick="downloadCSV('finance_report.csv', buildFinanceReportCSV())">Download CSV</button>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>Amount</th><th>Category/From→To</th><th>Date</th><th>Status</th></tr></thead><tbody id="finReportRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis -->
+        <div id="finance-analysis" class="subsection hidden">
+          <div class="card"><div class="head"><b>Analysis Report</b><span class="muted">Yearly trend</span></div>
+            <div class="body">
+              <canvas id="finAnalysisChart" width="740" height="340"></canvas>
+              <div class="note">Income vs Expense monthly totals.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finance Settings -->
+        <div id="finance-fsettings" class="subsection hidden">
+          <div class="card"><div class="head"><b>Finance Settings</b><span class="muted">Categories</span></div>
+            <div class="body">
+              <div class="row">
+                <div style="grid-column: span 2"><label>Income Categories (comma separated)</label><input id="set-income" class="input"/></div>
+                <div style="grid-column: span 2"><label>Expense Categories (comma separated)</label><input id="set-expense" class="input"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="saveSettings()">Save Settings</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUNICATION -->
+      <section id="communication" class="section">
+        <div class="tabs no-print">
+          <button class="active" data-subtab="exam">Exam Notification SMS</button>
+          <button data-subtab="resms">Results SMS</button>
+          <button data-subtab="pending">Pending Payments SMS</button>
+          <button data-subtab="history">Sent History</button>
+        </div>
+
+        <div id="communication-exam" class="subsection">
+          <div class="card"><div class="head"><b>Exam Notification SMS</b><span class="muted">Simulated (local only)</span></div>
+            <div class="body">
+              <div class="row">
+                <div style="grid-column: span 2"><label>Message</label><input id="sms-exam-msg" class="input" placeholder="Exam on 25 Aug, 10AM. Venue: ..."/></div>
+                <div><label>To Group (optional ID)</label><input id="sms-exam-group" class="input" placeholder="Group ID or blank for all"/></div>
+                <div><label>When</label><input id="sms-exam-date" type="datetime-local" class="input"/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="sendExamSMS()">Send</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="communication-resms" class="subsection hidden">
+          <div class="card"><div class="head"><b>Results SMS</b><span class="muted">Per student</span></div>
+            <div class="body">
+              <div class="row">
+                <div><label>Student ID</label><input id="sms-res-id" class="input"/></div>
+                <div><label>Exam</label><input id="sms-res-exam" class="input" placeholder="Exam name"/></div>
+                <div style="grid-column: span 2"><label>Message</label><input id="sms-res-msg" class="input" placeholder="Hi {name}, your score is {score}."/></div>
+              </div>
+              <div class="toolbar"><button class="btn primary" onclick="sendResultDirectSMS()">Send</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="communication-pending" class="subsection hidden">
+          <div class="card"><div class="head"><b>Pending Payments SMS</b><span class="muted">Auto list by pending bills</span></div>
+            <div class="body">
+              <div class="toolbar"><button class="btn" onclick="preparePendingSMS()">Prepare List</button></div>
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>To</th><th>Message</th><th class="no-print">Action</th></tr></thead><tbody id="pendingSmsRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="communication-history" class="subsection hidden">
+          <div class="card"><div class="head"><b>Sent History</b><span class="muted">Recent 50</span></div>
+            <div class="body">
+              <div class="table-wrap"><table><thead><tr><th>#</th><th>Type</th><th>To</th><th>Message</th><th>Time</th></tr></thead><tbody id="smsRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer no-print">© <span id="yearNow"></span> SRI GAYATRI EDUCATIONAL INSTITUTIONS</div>
+    </main>
+  </div>
+
+  <script>
+  // ===== Utilities & Storage =====
+  const S = {
+    students: 'sgei_students',
+    certificates: 'sgei_certificates',
+    groups: 'sgei_groups',
+    results: 'sgei_results',
+    finance: 'sgei_finance',
+    sms: 'sgei_sms',
+    settings: 'sgei_settings',
+    backupTs: 'sgei_backup_ts'
+  };
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => Array.from(document.querySelectorAll(sel));
+  const nowISO = () => new Date().toISOString();
+  const genId = (p='ID') => p + '-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  const n = v => Number(v||0);
+  function load(key, fallback){ try{ return JSON.parse(localStorage.getItem(key)) ?? fallback }catch{return fallback} }
+  function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+  function fmtDate(d){ if(!d) return ''; const x=new Date(d); return x.toLocaleDateString(); }
+  function fmtDT(d){ if(!d) return ''; const x=new Date(d); return x.toLocaleString(); }
+  function money(v){ return '₹' + (n(v).toLocaleString('en-IN')); }
+
+  // ===== Navigation =====
+  $$('.nav button').forEach(b=>b.addEventListener('click',()=>{
+    $$('.nav button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    $$('.section').forEach(s=>s.classList.remove('active'));
+    $('#'+b.dataset.section).classList.add('active');
+  }));
+
+  $$('.tabs').forEach(t=>{
+    t.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      t.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      const parent = t.parentElement;
+      parent.querySelectorAll('.subsection').forEach(s=>s.classList.add('hidden'));
+      const id = `${parent.id}-${b.dataset.subtab}`;
+      $('#'+id).classList.remove('hidden');
+    }));
+  });
+
+  // ===== Global Data =====
+  let students = load(S.students, []);
+  let certificates = load(S.certificates, []);
+  let groups = load(S.groups, []);
+  let results = load(S.results, []);
+  let finance = load(S.finance, []);
+  let smsLogs = load(S.sms, []);
+  let settings = load(S.settings, { incomeCats:['Tuition','Grant','Donation'], expenseCats:['Stationery','Utilities','Misc'] });
+
+  // ===== Dashboard =====
+  function computeStats(){
+    $('#statActiveStudents').textContent = students.filter(s=>s.status!=='removed').length;
+    const pending = finance.filter(f=>['bill','expense'].includes(f.type) && f.status==='pending' && !f.deleted)
+      .reduce((a,b)=>a+n(b.amount),0);
+    $('#statPendingAmount').textContent = money(pending);
+    const m = new Date();
+    const monthIncome = finance.filter(f=>f.type==='income' && !f.deleted && new Date(f.date).getMonth()===m.getMonth() && new Date(f.date).getFullYear()===m.getFullYear())
+      .reduce((a,b)=>a+n(b.amount),0);
+    $('#statMonthIncome').textContent = money(monthIncome);
+    $('#statSmsCount').textContent = smsLogs.length;
+  }
+
+  function renderRecent(){
+    const recent = [];
+    finance.slice(-5).forEach(f=>recent.push({type:'Finance', what:f.type, when:f.date, extra:money(f.amount)}));
+    smsLogs.slice(-5).forEach(s=>recent.push({type:'SMS', what:s.kind, when:s.time, extra:s.to}));
+    students.slice(-5).forEach(s=>recent.push({type:'Student', what:s.status==='removed'?'Removed':'Admitted', when:s.admissionDate, extra:s.name}));
+    recent.sort((a,b)=> new Date(b.when)-new Date(a.when));
+    $('#recentActivity').innerHTML = recent.slice(0,10).map(r=>`<tr><td>${r.type}</td><td>${r.what}</td><td>${fmtDT(r.when)}</td><td>${r.extra}</td></tr>`).join('');
+  }
+
+  function drawFinanceChart(){
+    const ctx = document.getElementById('financeChart').getContext('2d');
+    ctx.clearRect(0,0,740,340);
+    const months = Array.from({length:12},(_,i)=>i);
+    const y = new Date().getFullYear();
+    const data = m=>({
+      income: finance.filter(f=>f.type==='income' && !f.deleted && new Date(f.date).getFullYear()===y && new Date(f.date).getMonth()===m).reduce((a,b)=>a+n(b.amount),0),
+      expense: finance.filter(f=>['expense','bill'].includes(f.type) && !f.deleted && f.status!=='pending' && new Date(f.date).getFullYear()===y && new Date(f.date).getMonth()===m).reduce((a,b)=>a+n(b.amount),0)
+    });
+    const income = months.map(m=>data(m).income);
+    const expense = months.map(m=>data(m).expense);
+    const max = Math.max(1,...income,...expense);
+    const pad=40, w=700, h=260, ox=20, oy=300; // simple axes
+    // axes
+    ctx.strokeStyle = '#324766'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(pad, oy-h); ctx.lineTo(pad, oy); ctx.lineTo(pad+w, oy); ctx.stroke();
+    // grid + labels
+    ctx.fillStyle='#94a3b8'; ctx.font='12px system-ui';
+    for(let i=0;i<=5;i++){ const yv = oy - (h*i/5); ctx.strokeStyle='#1f2a44'; ctx.beginPath(); ctx.moveTo(pad,yv); ctx.lineTo(pad+w,yv); ctx.stroke(); ctx.fillText(Math.round(max*i/5).toString(), 4, yv+4); }
+    const step = w/11;
+    for(let m=0;m<12;m++){ const x = pad + m*step; ctx.fillText((m+1).toString(), x, oy+14); }
+    // line helper
+    function line(arr, color){ ctx.strokeStyle=color; ctx.lineWidth=2; ctx.beginPath(); arr.forEach((v,i)=>{ const x=pad+i*step; const y= oy - (v/max)*h; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); }
+    line(income, '#38bdf8');
+    line(expense, '#f59e0b');
+    ctx.fillStyle='#e5e7eb'; ctx.fillText('Income', pad+10, oy-h-10); ctx.fillText('Expense', pad+80, oy-h-10);
+  }
+
+  // ===== Students =====
+  function clearAdmissionForm(){ ['ad-name','ad-phone','ad-course','ad-date'].forEach(id=>$('#'+id).value=''); }
+  function admitStudent(){
+    const name=$('#ad-name').value.trim();
+    const phone=$('#ad-phone').value.trim();
+    const course=$('#ad-course').value.trim();
+    const date=$('#ad-date').value || new Date().toISOString().slice(0,10);
+    if(!name||!phone){ alert('Name & Phone required'); return; }
+    const s={ id: genId('STU'), name, phone, course, admissionDate: date, status:'active' };
+    students.push(s); save(S.students, students); renderStudents(); computeStats(); renderRecent(); clearAdmissionForm();
+  }
+  function renderStudents(){
+    const filt = $('#filterStatus').value;
+    const q = ($('#studentSearch').value||'').toLowerCase();
+    const rows = students.filter(s=> (filt==='all'|| (filt==='active'&&s.status!=='removed') || (filt==='removed'&&s.status==='removed')) &&
+      (s.name.toLowerCase().includes(q)||s.phone.includes(q)||s.course.toLowerCase().includes(q)) );
+    $('#studentRows').innerHTML = rows.map((s,i)=>`<tr><td>${i+1}</td><td>${s.name}<div class="muted">${s.id}</div></td><td>${s.phone}</td><td>${s.course||'-'}</td><td>${fmtDate(s.admissionDate)}</td><td>${s.status==='removed'?'<span class="status bad">Removed</span>':'<span class="status ok">Active</span>'}</td><td class="no-print">${s.status==='removed'?`<button class='btn' onclick="toggleStudent('${s.id}',false)">Restore</button>`:`<button class='btn danger' onclick="toggleStudent('${s.id}',true)">Remove</button>`}</td></tr>`).join('');
+    renderCertRows();
+  }
+  function toggleStudent(id, remove){ const s=students.find(x=>x.id===id); if(!s) return; s.status = remove?'removed':'active'; save(S.students, students); renderStudents(); computeStats(); renderRecent(); }
+
+  // Student Reports
+  function runStudentReport(){
+    const c = $('#rep-course').value.trim().toLowerCase(); const st = $('#rep-status').value; const f=$('#rep-from').value; const t=$('#rep-to').value;
+    const rows = students.filter(s=> (st==='all'||(st==='active'&&s.status!=='removed')||(st==='removed'&&s.status==='removed')) && (!c || (s.course||'').toLowerCase().includes(c)) && (!f || new Date(s.admissionDate)>=new Date(f)) && (!t || new Date(s.admissionDate)<=new Date(t)) );
+    $('#studentReportRows').innerHTML = rows.map((s,i)=>`<tr><td>${i+1}</td><td>${s.name} <div class='muted'>${s.id}</div></td><td>${s.phone}</td><td>${s.course||'-'}</td><td>${fmtDate(s.admissionDate)}</td><td>${s.status}</td></tr>`).join('');
+  }
+  function buildStudentReportCSV(){
+    const trs = Array.from($('#studentReportRows').querySelectorAll('tr')).map(tr=>Array.from(tr.children).map(td=>`"${td.textContent.trim()}"`).join(','));
+    return ['#,"Name","Phone","Course","Admission","Status"',...trs].join('\n');
+  }
+
+  // Certificates
+  function addCertificate(){
+    const sid=$('#cert-student').value.trim(); const type=$('#cert-type').value.trim(); const date=$('#cert-date').value||new Date().toISOString().slice(0,10); const remarks=$('#cert-remarks').value.trim();
+    const stu = students.find(s=>s.id===sid); if(!stu){ alert('Student ID not found'); return; }
+    certificates.push({ id: genId('CER'), studentId:sid, type, date, remarks }); save(S.certificates, certificates); renderCertRows();
+  }
+  function renderCertRows(){
+    $('#certRows').innerHTML = certificates.map((c,i)=>{ const s=students.find(x=>x.id===c.studentId)||{name:'Unknown',course:'-'}; return `<tr><td>${i+1}</td><td>${s.name} <div class='muted'>${c.studentId}</div></td><td>${c.type}</td><td>${fmtDate(c.date)}</td><td>${c.remarks||''}</td></tr>` }).join('');
+  }
+  function printCertificate(){
+    const sid=$('#cert-student').value.trim(); const type=$('#cert-type').value.trim()||'Achievement'; const date=$('#cert-date').value||new Date().toISOString().slice(0,10); const remarks=$('#cert-remarks').value.trim();
+    const s=students.find(x=>x.id===sid); if(!s){ alert('Enter a valid Student ID to print'); return; }
+    $('#pType').textContent = type; $('#pName').textContent = s.name; $('#pCourse').textContent = s.course||'-'; $('#pId').textContent = s.id; $('#pDate').textContent = fmtDate(date); $('#pRemarks').textContent = remarks;
+    $('#certPrint').classList.remove('hidden'); window.print(); setTimeout(()=>$('#certPrint').classList.add('hidden'), 400);
+  }
+
+  // ===== Academic =====
+  function addGroup(){ const name=$('#grp-name').value.trim(); const desc=$('#grp-desc').value.trim(); if(!name) return alert('Group name required'); groups.push({id:genId('GRP'), name, desc}); save(S.groups, groups); renderGroups(); $('#grp-name').value=''; $('#grp-desc').value=''; }
+  function renderGroups(){ $('#groupRows').innerHTML = groups.map((g,i)=>`<tr><td>${i+1}</td><td>${g.name}<div class='muted'>${g.id}</div></td><td>${g.desc||''}</td><td class='no-print'><button class='btn danger' onclick="delGroup('${g.id}')">Delete</button></td></tr>`).join(''); }
+  function delGroup(id){ groups = groups.filter(g=>g.id!==id); save(S.groups, groups); renderGroups(); }
+
+  function addResult(){
+    const sid=$('#res-student').value.trim(); const gid=$('#res-group').value.trim(); const exam=$('#res-exam').value.trim(); const score=$('#res-score').value.trim();
+    const s=students.find(x=>x.id===sid); if(!s) return alert('Student not found');
+    if(!groups.find(g=>g.id===gid)) return alert('Group ID not found');
+    results.push({id:genId('RES'), studentId:sid, groupId:gid, exam, score, date: nowISO()}); save(S.results, results); renderResults();
+  }
+  function renderResults(){ $('#resultRows').innerHTML = results.map((r,i)=>{ const s=students.find(x=>x.id===r.studentId)||{name:'Unknown'}; const g=groups.find(x=>x.id===r.groupId)||{name:r.groupId}; return `<tr><td>${i+1}</td><td>${s.name}<div class='muted'>${s.id}</div></td><td>${g.name}</td><td>${r.exam}</td><td>${r.score}</td><td>${fmtDT(r.date)}</td></tr>` }).join(''); }
+  function buildResultsCSV(){ const header='"#","Student","Group","Exam","Score","Date"'; const rows = results.map((r,i)=>{ const s=students.find(x=>x.id===r.studentId)||{name:'Unknown'}; const g=groups.find(x=>x.id===r.groupId)||{name:r.groupId}; return [i+1,s.name,g.name,r.exam,r.score,fmtDT(r.date)].map(x=>`"${x}"`).join(','); }); return [header,...rows].join('\n'); }
+
+  // ===== Finance =====
+  function addTransaction(type){
+    const o={id:genId('FIN'), type, amount:0, category:'', date: new Date().toISOString().slice(0,10), notes:'', status: type==='income'?'posted':'pending', deleted:false};
+    if(type==='income'){ o.amount=n($('#inc-amount').value); o.category=$('#inc-cat').value.trim(); o.date=$('#inc-date').value||o.date; o.notes=$('#inc-notes').value.trim(); }
+    if(type==='bill'){ o.amount=n($('#bill-amount').value); o.category=$('#bill-cat').value.trim(); o.date=$('#bill-date').value||o.date; o.notes=$('#bill-notes').value.trim(); }
+    if(type==='expense'){ o.amount=n($('#exp-amount').value); o.category=$('#exp-cat').value.trim(); o.date=$('#exp-date').value||o.date; o.notes=$('#exp-notes').value.trim(); o.status='posted'; }
+    if(type==='transfer'){ o.amount=n($('#tr-amount').value); o.category=$('#tr-from').value.trim()+ ' → ' + $('#tr-to').value.trim(); o.date=$('#tr-date').value||o.date; }
+    if(!o.amount){ alert('Enter amount'); return; }
+    finance.push(o); save(S.finance, finance); renderFinance(); computeStats(); renderRecent(); drawFinanceChart(); drawFinAnalysis();
+    // clear inputs
+    ['inc-amount','inc-cat','inc-date','inc-notes','bill-amount','bill-cat','bill-date','bill-notes','exp-amount','exp-cat','exp-date','exp-notes','tr-amount','tr-from','tr-to','tr-date'].forEach(id=>{ const el=$('#'+id); if(el) el.value=''; });
+  }
+  function renderFinance(){
+    // helpers
+    function rowsOf(t){ return finance.filter(f=>f.type===t && !f.deleted).map((f,i)=>`<tr><td>${i+1}</td><td>${money(f.amount)}</td><td>${f.category}</td><td>${fmtDate(f.date)}</td><td>${f.notes||''}</td><td>${f.status}</td><td class='no-print'>${f.status==='pending'?`<button class='btn' onclick="markPosted('${f.id}')">Mark Posted</button>`:''} <button class='btn warn' onclick="toggleDelete('${f.id}',true)">Delete</button></td></tr>`).join(''); }
+    $('#incomeRows').innerHTML = rowsOf('income');
+    $('#billRows').innerHTML = rowsOf('bill');
+    $('#expenseRows').innerHTML = rowsOf('expense');
+    $('#transferRows').innerHTML = rowsOf('transfer');
+  }
+  function markPosted(id){ const f=finance.find(x=>x.id===id); if(!f) return; f.status='posted'; save(S.finance, finance); renderFinance(); computeStats(); drawFinanceChart(); drawFinAnalysis(); }
+  function toggleDelete(id, del){ const f=finance.find(x=>x.id===id); if(!f) return; f.deleted=!!del; save(S.finance, finance); renderFinance(); renderFinanceReports(); computeStats(); drawFinanceChart(); drawFinAnalysis(); }
+  function renderFinanceReports(){ const kind=$('#rep-kind').value; const rows = finance.filter(f=> (kind==='all'|| (kind==='pending'&&f.status==='pending'&&!f.deleted) || (kind==='deleted'&&f.deleted)) ).map((f,i)=>`<tr><td>${i+1}</td><td>${f.type}</td><td>${money(f.amount)}</td><td>${f.category}</td><td>${fmtDate(f.date)}</td><td>${f.deleted?'deleted':f.status}</td></tr>`).join(''); $('#finReportRows').innerHTML = rows; }
+  function buildFinanceReportCSV(){ const header='"#","Type","Amount","Category","Date","Status"'; const rows=finance.map((f,i)=>[i+1,f.type,f.amount,f.category,fmtDate(f.date),f.deleted?'deleted':f.status].map(x=>`"${x}"`).join(',')).join('\n'); return [header, rows].join('\n'); }
+
+  function drawFinAnalysis(){
+    const ctx = document.getElementById('finAnalysisChart').getContext('2d');
+    ctx.clearRect(0,0,740,340);
+    const months=Array.from({length:12},(_,i)=>i); const y=new Date().getFullYear();
+    const sum=(type,m)=> finance.filter(f=>({income: f.type==='income', expense:['expense','bill'].includes(f.type)}[type]) && !f.deleted && new Date(f.date).getFullYear()===y && new Date(f.date).getMonth()===m && (type==='income'||f.status!=='pending')).reduce((a,b)=>a+n(b.amount),0);
+    const inc=months.map(m=>sum('income',m)); const exp=months.map(m=>sum('expense',m)); const max=Math.max(1,...inc,...exp);
+    const pad=40,w=700,h=260,oy=300,step=w/11;
+    // axes
+    ctx.strokeStyle='#324766'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(pad, oy-h); ctx.lineTo(pad, oy); ctx.lineTo(pad+w, oy); ctx.stroke();
+    // bars
+    for(let i=0;i<12;i++){
+      const x=pad+i*step; const ih=(inc[i]/max)*h; const eh=(exp[i]/max)*h;
+      ctx.fillStyle='#38bdf8'; ctx.fillRect(x-8, oy-ih, 12, ih);
+      ctx.fillStyle='#f59e0b'; ctx.fillRect(x+6, oy-eh, 12, eh);
+      ctx.fillStyle='#94a3b8'; ctx.fillText(String(i+1), x, oy+14);
+    }
+  }
+
+  function saveSettings(){ settings.incomeCats = ($('#set-income').value||'').split(',').map(s=>s.trim()).filter(Boolean); settings.expenseCats = ($('#set-expense').value||'').split(',').map(s=>s.trim()).filter(Boolean); save(S.settings, settings); alert('Settings saved'); }
+
+  // ===== Communication (SMS Simulation) =====
+  function logSMS(kind, to, message){ smsLogs.push({id:genId('SMS'), kind, to, message, time: nowISO()}); save(S.sms, smsLogs); renderSMS(); computeStats(); renderRecent(); }
+  function renderSMS(){ $('#smsRows').innerHTML = smsLogs.slice(-50).reverse().map((s,i)=>`<tr><td>${i+1}</td><td>${s.kind}</td><td>${s.to}</td><td>${s.message}</td><td>${fmtDT(s.time)}</td></tr>`).join(''); }
+
+  function sendExamSMS(){
+    const msg=$('#sms-exam-msg').value.trim(); const gid=$('#sms-exam-group').value.trim(); if(!msg) return alert('Enter message');
+    const targets = students.filter(s=>s.status!=='removed' && (!gid || results.find(r=>r.groupId===gid && r.studentId===s.id) || groups.find(g=>g.id===gid)));
+    targets.forEach(s=> logSMS('exam', s.phone, msg)); alert('Simulated send to '+targets.length+' students');
+  }
+  function sendResultSMS(){
+    const sid=$('#res-student').value.trim(); const exam=$('#res-exam').value.trim(); const s=students.find(x=>x.id===sid); const r=results.find(x=>x.studentId===sid && x.exam===exam);
+    if(!s||!r) return alert('Enter valid Student ID and saved Result');
+    const msg = `Hi ${s.name}, your ${r.exam} score is ${r.score}.`;
+    logSMS('result', s.phone, msg);
+  }
+  function sendResultDirectSMS(){ const id=$('#sms-res-id').value.trim(); const exam=$('#sms-res-exam').value.trim(); const msg=$('#sms-res-msg').value.trim(); const s=students.find(x=>x.id===id); if(!s) return alert('Invalid student ID'); logSMS('result', s.phone, msg||`Hi ${s.name}, your ${exam} result is published.`); }
+
+  function preparePendingSMS(){
+    const rows = finance.filter(f=>['bill','expense'].includes(f.type) && f.status==='pending' && !f.deleted).map((f,i)=>{
+      const to = (f.category+" Vendor"); const msg = `Reminder: Payment of ${money(f.amount)} is pending for ${f.category} dated ${fmtDate(f.date)}.`; return {to, msg};
+    });
+    $('#pendingSmsRows').innerHTML = rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.to}</td><td>${r.msg}</td><td class='no-print'><button class='btn' onclick="logSMS('pending', '${r.to}', '${r.msg.replace(/'/g,"\'")}')">Send</button></td></tr>`).join('');
+  }
+
+  // ===== Backup / CSV =====
+  function downloadCSV(filename, content){ const blob=new Blob([content],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=filename; a.click(); URL.revokeObjectURL(a.href); }
+  function exportBackup(){ const data={students,certificates,groups,results,finance,smsLogs,settings}; const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='sgei_backup_'+new Date().toISOString().slice(0,10)+'.json'; a.click(); URL.revokeObjectURL(a.href); localStorage.setItem(S.backupTs, nowISO()); }
+  function importBackup(input){ const file=input.files[0]; if(!file) return; const reader=new FileReader(); reader.onload=e=>{ try{ const data=JSON.parse(e.target.result); students=data.students||[]; certificates=data.certificates||[]; groups=data.groups||[]; results=data.results||[]; finance=data.finance||[]; smsLogs=data.smsLogs||[]; settings=data.settings||settings; save(S.students,students); save(S.certificates,certificates); save(S.groups,groups); save(S.results,results); save(S.finance,finance); save(S.sms,smsLogs); save(S.settings,settings); refreshAll(); alert('Backup imported successfully'); }catch(err){ alert('Invalid file'); } }; reader.readAsText(file); }
+
+  // ===== Global Search =====
+  $('#globalSearch').addEventListener('input', e=>{
+    const q=(e.target.value||'').toLowerCase(); if(!q){ renderStudents(); renderFinance(); renderSMS(); return; }
+    $('#studentRows').innerHTML = students.filter(s=> Object.values(s).join(' ').toLowerCase().includes(q)).map((s,i)=>`<tr><td>${i+1}</td><td>${s.name}<div class='muted'>${s.id}</div></td><td>${s.phone}</td><td>${s.course||'-'}</td><td>${fmtDate(s.admissionDate)}</td><td>${s.status}</td><td class='no-print'></td></tr>`).join('');
+    const f=finance.filter(x=> Object.values(x).join(' ').toLowerCase().includes(q));
+    $('#incomeRows').innerHTML = f.filter(x=>x.type==='income').map((x,i)=>`<tr><td>${i+1}</td><td>${money(x.amount)}</td><td>${x.category}</td><td>${fmtDate(x.date)}</td><td>${x.notes||''}</td><td>${x.status}</td><td></td></tr>`).join('');
+    $('#billRows').innerHTML = f.filter(x=>x.type==='bill').map((x,i)=>`<tr><td>${i+1}</td><td>${money(x.amount)}</td><td>${x.category}</td><td>${fmtDate(x.date)}</td><td>${x.notes||''}</td><td>${x.status}</td><td></td></tr>`).join('');
+    $('#expenseRows').innerHTML = f.filter(x=>x.type==='expense').map((x,i)=>`<tr><td>${i+1}</td><td>${money(x.amount)}</td><td>${x.category}</td><td>${fmtDate(x.date)}</td><td>${x.notes||''}</td><td>${x.status}</td><td></td></tr>`).join('');
+    renderSMS();
+  });
+
+  // ===== Init =====
+  function refreshAll(){ computeStats(); renderRecent(); renderStudents(); renderGroups(); renderResults(); renderFinance(); renderFinanceReports(); renderSMS(); drawFinanceChart(); drawFinAnalysis(); $('#set-income').value = (settings.incomeCats||[]).join(', '); $('#set-expense').value=(settings.expenseCats||[]).join(', '); }
+  document.addEventListener('DOMContentLoaded',()=>{ $('#yearNow').textContent = new Date().getFullYear(); refreshAll(); });
+  </script>
+</body>
+</html>
